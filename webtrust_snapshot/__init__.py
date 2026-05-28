@@ -1,0 +1,2 @@
+"""WebTrust Security Snapshot package."""
+

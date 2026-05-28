@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebTrust Security Snapshot</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Authorized defensive audit</p>
+        <h1>WebTrust Security Snapshot</h1>
+      </div>
+      <div class="status-pill">Safe passive checks only</div>
+    </header>
+
+    <main class="layout">
+      <section class="scan-panel">
+        <form id="scan-form" class="scan-form">
+          <label for="target">Website or domain</label>
+          <div class="target-row">
+            <input id="target" name="target" type="text" placeholder="example.com" autocomplete="off" required />
+            <select id="scan-type" name="scan_type" aria-label="Scan type">
+              <option value="quick">Quick</option>
+              <option value="full">Full</option>
+            </select>
+            <button id="scan-button" type="submit">Run audit</button>
+          </div>
+          <p class="notice">
+            Use only for domains and websites you own or are explicitly authorized to assess. No exploit checks,
+            brute force, default credential testing, or aggressive scanning are performed.
+          </p>
+        </form>
+      </section>
+
+      <section id="results" class="results-panel hidden">
+        <div class="score-band">
+          <div class="grade-box">
+            <span id="grade">-</span>
+            <small>Grade</small>
+          </div>
+          <div>
+            <h2 id="result-target">Scan results</h2>
+            <p id="result-meta"></p>
+          </div>
+          <div class="score-box">
+            <span id="score">0</span>
+            <small>Score</small>
+          </div>
+        </div>
+
+        <div id="severity-summary" class="severity-grid"></div>
+
+        <div class="report-actions">
+          <a id="markdown-link" class="secondary-button" href="#">Download Markdown</a>
+          <a id="pdf-link" class="secondary-button" href="#">Download PDF</a>
+        </div>
+
+        <h3>Top recommended fixes</h3>
+        <ul id="recommendations" class="recommendations"></ul>
+
+        <h3>Findings</h3>
+        <div id="findings" class="findings"></div>
+      </section>
+
+      <section class="history-panel">
+        <div class="section-heading">
+          <h2>Recent scans</h2>
+          <button id="refresh-history" type="button" class="icon-button" aria-label="Refresh history">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target</th>
+                <th>Grade</th>
+                <th>Score</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="scan-history"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
